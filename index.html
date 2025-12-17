@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emmanuel Adeyeye - Application for Front-End Developer @ Wudify</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            margin-bottom: 20px;
+            animation: slideDown 0.6s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .greeting {
+            font-size: 14px;
+            color: #667eea;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            font-size: 42px;
+            color: #1a202c;
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+
+        .subtitle {
+            font-size: 18px;
+            color: #718096;
+            margin-bottom: 30px;
+        }
+
+        .intro {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #4a5568;
+            margin-bottom: 30px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .tab {
+            background: #f7fafc;
+            border: 2px solid #e2e8f0;
+            padding: 12px 24px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            color: #4a5568;
+            transition: all 0.3s ease;
+        }
+
+        .tab:hover {
+            background: #edf2f7;
+            border-color: #cbd5e0;
+        }
+
+        .tab.active {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .content-panel {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            margin-bottom: 20px;
+            display: none;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        .content-panel.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .experience-item {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f7fafc;
+            border-radius: 12px;
+            border-left: 4px solid #667eea;
+            transition: all 0.3s ease;
+        }
+
+        .experience-item:hover {
+            background: #edf2f7;
+            transform: translateX(5px);
+        }
+
+        .experience-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .company {
+            font-weight: 700;
+            font-size: 18px;
+            color: #1a202c;
+        }
+
+        .date {
+            color: #718096;
+            font-size: 14px;
+        }
+
+        .role {
+            color: #667eea;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .achievement {
+            color: #4a5568;
+            line-height: 1.6;
+            margin-bottom: 6px;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .achievement:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .skill-category {
+            background: #f7fafc;
+            padding: 20px;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .skill-category:hover {
+            background: #edf2f7;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .skill-title {
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        .skill-list {
+            color: #4a5568;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, #fef3c7 0%, #fef3c7 100%);
+            background-repeat: no-repeat;
+            background-size: 100% 40%;
+            background-position: 0 85%;
+            padding: 2px 4px;
+            font-weight: 600;
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .cta-title {
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        .cta-text {
+            font-size: 16px;
+            margin-bottom: 25px;
+            opacity: 0.95;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .contact-btn {
+            background: white;
+            color: #667eea;
+            padding: 15px 30px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .contact-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .why-me {
+            background: #fef3c7;
+            padding: 30px;
+            border-radius: 12px;
+            margin-top: 20px;
+            border: 2px solid #fbbf24;
+        }
+
+        .why-me h3 {
+            color: #92400e;
+            margin-bottom: 15px;
+        }
+
+        .why-me p {
+            color: #78350f;
+            line-height: 1.8;
+            margin-bottom: 10px;
+        }
+
+        .project-card {
+            background: #f7fafc;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border: 2px solid #e2e8f0;
+            transition: all 0.3s ease;
+        }
+
+        .project-card:hover {
+            border-color: #667eea;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .project-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1a202c;
+            margin-bottom: 10px;
+        }
+
+        .project-meta {
+            color: #667eea;
+            font-size: 14px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .project-description {
+            color: #4a5568;
+            line-height: 1.7;
+            margin-bottom: 15px;
+        }
+
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tech-tag {
+            background: white;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        .value-prop {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border-left: 4px solid #10b981;
+        }
+
+        .value-prop h4 {
+            color: #047857;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        .value-prop p {
+            color: #4a5568;
+            line-height: 1.7;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+            margin-top: 30px;
+        }
+
+        .timeline:before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(to bottom, #667eea, #764ba2);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 30px;
+            padding-left: 20px;
+        }
+
+        .timeline-item:before {
+            content: '';
+            position: absolute;
+            left: -36px;
+            top: 5px;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: #667eea;
+            border: 3px solid white;
+            box-shadow: 0 0 0 3px #667eea;
+        }
+
+        .timeline-year {
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+
+        .timeline-content {
+            color: #4a5568;
+            line-height: 1.6;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            color: white;
+        }
+
+        .stat-number {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 32px;
+            }
+
+            .header, .content-panel {
+                padding: 25px;
+            }
+
+            .tabs {
+                flex-direction: column;
+            }
+
+            .tab {
+                text-align: center;
+            }
+
+            .timeline {
+                padding-left: 20px;
+            }
+
+            .timeline-item {
+                padding-left: 15px;
+            }
+
+            .timeline-item:before {
+                left: -28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="greeting">Dear Ibukun & The Wudify Team,</div>
+            <h1>This is not a typical application.</h1>
+            <div class="subtitle">Instead of just telling you I'm skilled, I built this to show you.</div>
+            <div class="intro">
+                My name is <span class="highlight">Emmanuel Adeyeye</span>, and I'm a Front-End Engineer based in Lagos with 4+ years of experience building production-ready applications with React, Vue, and their respective frameworks. I saw your post about the Front-End Developer role, and rather than send a standard cover letter, I decided to create an interactive experience that demonstrates my approach to development—clean, user-focused, and attention to detail.
+            </div>
+            <div class="intro">
+                I've juggled between React (Next.js) and Vue (Nuxt.js) ecosystems throughout my career, shipping everything from multi-tenant B2B platforms to AI-powered Chrome extensions. What sets me apart isn't just technical proficiency—it's the obsessive attention to detail that comes from treating every project like I'm the end user.
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">4+</div>
+                    <div class="stat-label">Years Experience</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">10+</div>
+                    <div class="stat-label">Companies Worked With</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">2</div>
+                    <div class="stat-label">Framework Ecosystems Mastered</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Lagos-Based</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tabs">
+            <div class="tab active" onclick="switchTab('experience')">Experience</div>
+            <div class="tab" onclick="switchTab('projects')">Key Projects</div>
+            <div class="tab" onclick="switchTab('skills')">Technical Arsenal</div>
+            <div class="tab" onclick="switchTab('value')">What I Bring</div>
+            <div class="tab" onclick="switchTab('journey')">My Journey</div>
+            <div class="tab" onclick="switchTab('why')">Why Me?</div>
+        </div>
+
+        <div id="experience" class="content-panel active">
+            <h2 style="margin-bottom: 30px; color: #1a202c;">What I've Built</h2>
+            
+            <div class="experience-item">
+                <div class="experience-header">
+                    <div class="company">WITTY</div>
+                    <div class="date">Sep 2025 - Present</div>
+                </div>
+                <div class="role">Front-End Engineer</div>
+                <div class="achievement">Currently shipping features in a fast-paced startup environment</div>
+            </div>
+
+            <div class="experience-item">
+                <div class="experience-header">
+                    <div class="company">Mently</div>
+                    <div class="date">Jul 2025</div>
+                </div>
+                <div class="role">Front-End Developer (Contract)</div>
+                <div class="achievement">Built CSV/XLSX curriculum import with validation and error handling in Next.js</div>
+                <div class="achievement">Implemented freemium paywall logic with contextual upgrade prompts</div>
+                <div class="achievement">Refactored legacy code to improve developer experience</div>
+            </div>
+
+            <div class="experience-item">
+                <div class="experience-header">
+                    <div class="company">525system</div>
+                    <div class="date">Aug 2024 - Jul 2025</div>
+                </div>
+                <div class="role">Front-End Developer</div>
+                <div class="achievement">Built multi-tenant admin dashboard in Nuxt.js for property workflows</div>
+                <div class="achievement">Developed property assignment system with user role conversions</div>
+                <div class="achievement">Implemented notification system and analytics for platform admins</div>
+            </div>
+
+            <div class="experience-item">
+                <div class="experience-header">
+                    <div class="company">ShopCo Africa</div>
+                    <div class="date">Sep - Dec 2024</div>
+                </div>
+                <div class="role">Front-End Developer (Contract)</div>
+                <div class="achievement">Built B2B platform in Next.js connecting retailers to distributors</div>
+                <div class="achievement">Created onboarding flows and inventory management systems</div>
+            </div>
+
+            <div class="experience-item">
+                <div class="experience-header">
+                    <div class="company">Pertinence Group</div>
+                    <div class="date">Jun - Sep 2024</div>
+                </div>
+                <div class="role">Front-End Developer (Contract)</div>
+                <div class="achievement">Built property investment platform with Paystack wallet integration in Nuxt.js</div>
+                <div class="achievement">Converted web application to native mobile app using Ionic</div>
+            </div>
+
+            <div class="experience-item">
+                <div class="experience-header">
+                    <div class="company">Starkley</div>
+                    <div class="date">Mar - Jun 2024</div>
+                </div>
+                <div class="role">Front-End Developer (Contract)</div>
+                <div class="achievement">Developed AI-powered Chrome extension in Vue.js with natural language search</div>
+                <div class="achievement">Built landing page with Nuxt.js and extension UI for e-commerce</div>
+            </div>
+        </div>
+
+        <div id="projects" class="content-panel">
+            <h2 style="margin-bottom: 20px; color: #1a202c;">Standout Projects</h2>
+            <p style="color: #4a5568; margin-bottom: 30px; line-height: 1.8;">These are projects that showcase the breadth of my capabilities and the quality of work you can expect from me.</p>
+
+            <div class="project-card">
+                <div class="project-title">CSV/XLSX Curriculum Import System</div>
+                <div class="project-meta">Mently • Next.js Application</div>
+                <div class="project-description">
+                    Designed and built a robust file import system that validates curriculum data from CSV and Excel files, provides detailed error feedback, and auto-populates multi-step form fields. The challenge was handling various file formats while maintaining data integrity and providing a seamless user experience. Implemented comprehensive validation logic that catches errors before they propagate through the system.
+                </div>
+                <div class="tech-tags">
+                    <span class="tech-tag">Next.js</span>
+                    <span class="tech-tag">File Processing</span>
+                    <span class="tech-tag">Form Validation</span>
+                    <span class="tech-tag">Error Handling</span>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-title">Multi-Tenant Admin Dashboard</div>
+                <div class="project-meta">525system • Nuxt.js Platform</div>
+                <div class="project-description">
+                    Built a comprehensive admin and agent dashboard from the ground up for managing property inspections, ID verification, and listings. The system handles complex user roles, property assignments, and includes targeted notification tools and user analytics. This project required deep understanding of multi-tenant architecture and role-based access control.
+                </div>
+                <div class="tech-tags">
+                    <span class="tech-tag">Nuxt.js</span>
+                    <span class="tech-tag">Multi-tenant</span>
+                    <span class="tech-tag">RBAC</span>
+                    <span class="tech-tag">Real-time Updates</span>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-title">B2B E-commerce Platform</div>
+                <div class="project-meta">ShopCo Africa • Next.js Application</div>
+                <div class="project-description">
+                    Created a platform that revolutionizes the supply chain by connecting retailers directly with distributors. Built comprehensive onboarding flows for both user types, inventory management systems, and a landing page with waitlist functionality. The platform eliminates wholesaler intermediaries, creating a more efficient marketplace.
+                </div>
+                <div class="tech-tags">
+                    <span class="tech-tag">Next.js</span>
+                    <span class="tech-tag">B2B</span>
+                    <span class="tech-tag">User Onboarding</span>
+                    <span class="tech-tag">Inventory Management</span>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-title">AI Shopping Chrome Extension</div>
+                <div class="project-meta">Starkley • Vue.js Extension</div>
+                <div class="project-description">
+                    Developed a Chrome extension that uses AI for natural language product search across multiple e-commerce platforms. Built both the landing page in Nuxt.js and the extension UI in Vue.js, implementing text and image-based style recommendations. Required deep knowledge of Chrome Extension APIs, cross-origin requests, and privacy-compliant data handling.
+                </div>
+                <div class="tech-tags">
+                    <span class="tech-tag">Vue.js</span>
+                    <span class="tech-tag">Chrome Extension</span>
+                    <span class="tech-tag">AI Integration</span>
+                    <span class="tech-tag">Nuxt.js Landing</span>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-title">Web-to-Mobile Conversion</div>
+                <div class="project-meta">Pertinence Group • Ionic Framework</div>
+                <div class="project-description">
+                    Successfully converted a Nuxt.js property investment web application into a native mobile app using Ionic framework. The app includes Paystack wallet integration for installment payments, property browsing, and guardian/ward management features. This project demonstrated my ability to work across platforms while maintaining consistent UX.
+                </div>
+                <div class="tech-tags">
+                    <span class="tech-tag">Ionic</span>
+                    <span class="tech-tag">Nuxt.js</span>
+                    <span class="tech-tag">Paystack</span>
+                    <span class="tech-tag">Mobile Development</span>
+                </div>
+            </div>
+        </div>
+
+        <div id="skills" class="content-panel">
+            <h2 style="margin-bottom: 20px; color: #1a202c;">Technical Arsenal</h2>
+            <p style="color: #4a5568; margin-bottom: 20px; line-height: 1.8;">I don't just know these technologies—I've shipped production code with them repeatedly across different industries and use cases.</p>
+            
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <div class="skill-title">Core Frontend</div>
+                    <div class="skill-list">
+                        React.js (Next.js)<br>
+                        Vue.js (Nuxt.js)<br>
+                        Modern JavaScript (ES6+)<br>
+                        TypeScript<br>
+                        HTML5 & CSS3
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <div class="skill-title">State & Data</div>
+                    <div class="skill-list">
+                        Redux/Vuex<br>
+                        API Integration<br>
+                        CSV/XLSX Processing<br>
+                        Form Validation<br>
+                        Real-time Updates
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <div class="skill-title">UI/UX</div>
+                    <div class="skill-list">
+                        Responsive Design<br>
+                        Micro-interactions<br>
+                        Accessibility (a11y)<br>
+                        Component Design<br>
+                        Mobile-first Approach
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <div class="skill-title">Tools & Platforms</div>
+                    <div class="skill-list">
+                        Git & Version Control<br>
+                        Chrome Extensions<br>
+                        Ionic (Web to Mobile)<br>
+                        Paystack Integration<br>
+                        SEO Optimization
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <div class="skill-title">Architecture</div>
+                    <div class="skill-list">
+                        Multi-tenant Systems<br>
+                        B2B Platforms<br>
+                        Admin Dashboards<br>
+                        Freemium Models<br>
+                        Scalable Components
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <div class="skill-title">Backend Exposure</div>
+                    <div class="skill-list">
+                        MERN Stack<br>
+                        API Design<br>
+                        Database Integration<br>
+                        Authentication<br>
+                        Node.js
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="value" class="content-panel">
+            <h2 style="margin-bottom: 20px; color: #1a202c;">What I Can Do For Wudify</h2>
+            <p style="color: #4a5568; margin-bottom: 30px; line-height: 1.8;">Here's the concrete value I bring to your team from day one.</p>
+
+            <div class="value-prop">
+                <h4>Ship Production-Ready Features Fast</h4>
+                <p>
+                    With experience across 10+ companies in just 4 years, I've developed the ability to ramp up quickly and start delivering value immediately. I understand the startup pace and can move from concept to deployed feature rapidly without sacrificing quality.
+                </p>
+            </div>
+
+            <div class="value-prop">
+                <h4>Bridge Frontend and Backend Seamlessly</h4>
+                <p>
+                    My MERN stack background means I understand both sides of the application. I can design APIs from the frontend perspective, optimize data flows, and communicate effectively with backend engineers to build better integrated systems.
+                </p>
+            </div>
+
+            <div class="value-prop">
+                <h4>Build for Scale from Day One</h4>
+                <p>
+                    Having built multi-tenant systems and B2B platforms, I think about architecture and scalability naturally. Every component I build is designed to grow with the product, reducing technical debt and future refactoring needs.
+                </p>
+            </div>
+
+            <div class="value-prop">
+                <h4>Improve Developer Experience</h4>
+                <p>
+                    I don't just ship features—I improve the codebase for everyone. At Mently, I refactored legacy code to improve DX. At 525system, I componentized systems to make them more maintainable. Clean code isn't a luxury; it's how I work.
+                </p>
+            </div>
+
+            <div class="value-prop">
+                <h4>Handle Complex Integrations</h4>
+                <p>
+                    From Paystack payment systems to Chrome extension APIs to file processing libraries, I've integrated numerous third-party services. I can read documentation, understand APIs, and implement integrations that actually work in production.
+                </p>
+            </div>
+
+            <div class="value-prop">
+                <h4>Champion User Experience</h4>
+                <p>
+                    My 101% approach means I obsess over user experience. Every loading state, error message, and interaction is considered from the user's perspective. I build interfaces that people enjoy using, not just functional implementations.
+                </p>
+            </div>
+        </div>
+
+        <div id="journey" class="content-panel">
+            <h2 style="margin-bottom: 20px; color: #1a202c;">My Development Journey</h2>
+            <p style="color: #4a5568; margin-bottom: 30px; line-height: 1.8;">From student to full-time engineer, here's how I got here.</p>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-year">2018-2020: The Foundation</div>
+                    <div class="timeline-content">
+                        Started with Aptech Computer Education in Lagos, building the fundamental programming knowledge. Learned the basics of software engineering, algorithms, and problem-solving approaches that still guide my work today.
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-year">2021-2022: Breaking In</div>
+                    <div class="timeline-content">
+                        Joined CodeVillage LLC as a Full-Stack Developer Intern while pursuing vocational training. Built Law Parlance, a legal practice management platform with 24K+ Sharia law reports using the MERN stack. This is where I discovered my passion for frontend development and creating user-facing interfaces.
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-year">2023: Specialization</div>
+                    <div class="timeline-content">
+                        Pivoted fully to frontend engineering at THDC Technologies. Built multiple websites using SvelteKit, discovering my love for component-based frameworks. Completed my Computer Science degree while working full-time. This year solidified my decision to specialize in frontend development.
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-year">2024: Mastery Through Diversity</div>
+                    <div class="timeline-content">
+                        The year of rapid growth. Worked with six different companies simultaneously or consecutively, mastering both React and Vue ecosystems. Built everything from Chrome extensions to mobile apps, from B2B platforms to admin dashboards. Each project taught me something new about architecture, user experience, or technical implementation.
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-year">2025: Present Day</div>
+                    <div class="timeline-content">
+                        Currently at WITTY as a Front-End Engineer while continuing contract work. I've developed a strong philosophy around clean code, user-centric design, and obsessive attention to detail. I'm not just looking for my next role—I'm looking for a team where this philosophy is valued and encouraged.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="why" class="content-panel">
+            <h2 style="margin-bottom: 20px; color: #1a202c;">Why I'm Different</h2>
+            
+            <p style="color: #4a5568; margin-bottom: 15px; line-height: 1.8;">
+                Most developers can write code. Fewer can write clean, maintainable code. Even fewer treat every line like it's art. That's where I operate.
+            </p>
+
+            <div class="why-me">
+                <h3>The 101% Philosophy</h3>
+                <p>
+                    I don't just build features—I obsess over them. Every component is crafted like I'm the user who has to interact with it daily. Every state transition is considered. Every error message is helpful. This might be OCD, but it's also what turns good products into great ones.
+                </p>
+                <p>
+                    When I built the CSV import feature at Mently, I didn't just make it work—I made it intuitive, with clear validation feedback and graceful error handling. When I refactored legacy code at 525system, I didn't just fix bugs—I improved the developer experience for everyone who'd touch that code after me.
+                </p>
+            </div>
+
+            <div style="margin-top: 30px; padding: 25px; background: #eef2ff; border-radius: 12px; border-left: 4px solid #667eea;">
+                <h3 style="color: #1e293b; margin-bottom: 15px;">What I Bring to Wudify</h3>
+                <p style="color: #334155; line-height: 1.8; margin-bottom: 10px;">
+                    <strong>Versatility:</strong> I've worked on B2B platforms, consumer apps, admin dashboards, Chrome extensions, and mobile conversions. Whatever Wudify needs built, I've likely built something similar.
+                </p>
+                <p style="color: #334155; line-height: 1.8; margin-bottom: 10px;">
+                    <strong>Framework Agility:</strong> React or Vue? Next.js or Nuxt.js? I switch between them seamlessly because I understand the underlying principles that make both work.
+                </p>
+                <p style="color: #334155; line-height: 1.8; margin-bottom: 10px;">
+                    <strong>User-First Mindset:</strong> My OCD-level attention to detail means users get interfaces that just work, and developers get codebases they can actually maintain.
+                </p>
+                <p style="color: #334155; line-height: 1.8;">
+                    <strong>Lagos-Based:</strong> I'm right here in Lagos, ready to collaborate in person or remotely without timezone complications.
+                </p>
+            </div>
+
+            <div style="margin-top: 30px; padding: 25px; background: #f0fdf4; border-radius: 12px;">
+                <h3 style="color: #15803d; margin-bottom: 15px;">This Application Itself</h3>
+                <p style="color: #166534; line-height: 1.8;">
+                    This interactive page you're viewing? I built it in pure HTML, CSS, and JavaScript—no frameworks, no dependencies. It's responsive, accessible, and demonstrates clean code practices. It's not just an application; it's a sample of how I think about frontend development: user-focused, visually appealing, and technically sound.
+                </p>
+            </div>
+        </div>
+
+        <div class="cta-section">
+            <div class="cta-title">Let's Build Something Great</div>
+            <div class="cta-text">
+                I'm ready to bring this same level of care and craftsmanship to Wudify's projects. Let's talk about how I can contribute to your team.
+            </div>
+            <div class="contact-links">
+                <a href="mailto:immanueltoby@gmail.com" class="contact-btn">📧 Email Application</a>
+                <a href="https://github.com/purrrplelipton" target="_blank" class="contact-btn">💻 View GitHub</a>
+                <a href="https://tobiii.onrender.com" target="_blank" class="contact-btn">🌐 Portfolio</a>
+                <a href="https://linkedin.com/in/adeyeye-emmanuel" target="_blank" class="contact-btn">💼 LinkedIn</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function switchTab(tabName) {
+            const panels = document.querySelectorAll('.content-panel');
+            const tabs = document.querySelectorAll('.tab');
+
+            panels.forEach(panel => panel.classList.remove('active'));
+            tabs.forEach(tab => tab.classList.remove('active'));
+
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+
+            document.getElementById(tabName).scrollIntoView({ 
+                behavior: 'smooth', 
+                block: 'nearest' 
+            });
+        }
+
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.experience-item, .project-card, .value-prop').forEach(item => {
+            item.style.opacity = '0';
+            item.style.transform = 'translateY(20px)';
+            item.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(item);
+        });
+
+        document.addEventListener('keydown', (e) => {
+            const tabs = Array.from(document.querySelectorAll('.tab'));
+            const activeTab = document.querySelector('.tab.active');
+            const currentIndex = tabs.indexOf(activeTab);
+
+            if (e.key === 'ArrowRight' && currentIndex < tabs.length - 1) {
+                tabs[currentIndex + 1].click();
+            } else if (e.key === 'ArrowLeft' && currentIndex > 0) {
+                tabs[currentIndex - 1].click();
+            }
+        });
+    </script>
+</body>
+</html>
